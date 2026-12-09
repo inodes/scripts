@@ -83,6 +83,11 @@ Notes:
   (configurable via `exclude_names`).
 - Reports and the catalogue contain real file paths, so keep them out of git.
 
+## Tests
+
+`cd storage && python3 -m unittest discover -s tests -v` runs scan, index, dupes, the report and `verify_copy.py`
+against throwaway temp folders. They never touch your drives, config or catalogue.
+
 ## Hardware report (`hw_report.py`)
 
 Read-only report of this Mac's Thunderbolt and USB topology (with link speeds), storage, network

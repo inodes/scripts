@@ -61,5 +61,6 @@ A provider subclass of `BasePDFProvider` in `finance/statements/providers/<name>
 1. Syntax: `find . -name '*.py' -not -path './.direnv/*' -print0 | xargs -0 python3 -m py_compile`
 2. Execute bits: `./fix_exec_bits.sh --check`
 3. Provider self-tests: `cd finance && PDF_AUDIT_CONFIG=config.example.json python3 -c "from statements import config; from statements.providers import AVAILABLE_PROVIDERS; cfg = config.load(); assert all(p.run_self_test(cfg)['ok'] for p in AVAILABLE_PROVIDERS if p.name != 'generic')"`
-4. Zero PII: `git status` shows no real PDFs, databases, CSVs, `config.json` or `AGENTS.local.md` staged, and the changed files hold no usernames, account numbers, BSBs or balances.
-5. Keep `AGENTS.md`, `README.md` and the section READMEs in step with any new flag or structure change, and record finished items in `AGENTS.local.md`.
+4. Unit tests: `(cd finance && PDF_AUDIT_CONFIG=config.example.json python3 -m unittest discover -s tests)` and `(cd storage && python3 -m unittest discover -s tests)`
+5. Zero PII: `git status` shows no real PDFs, databases, CSVs, `config.json` or `AGENTS.local.md` staged, and the changed files hold no usernames, account numbers, BSBs or balances.
+6. Keep `AGENTS.md`, `README.md` and the section READMEs in step with any new flag or structure change, and record finished items in `AGENTS.local.md`.

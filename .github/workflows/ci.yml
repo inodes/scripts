@@ -46,3 +46,7 @@ jobs:
         env:
           PDF_AUDIT_CONFIG: config.example.json
         run: python3 -m unittest discover -s tests -v
+
+      - name: Storage unit tests
+        working-directory: storage
+        run: python3 -m unittest discover -s tests -v
