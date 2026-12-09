@@ -7,8 +7,9 @@ The project journal (open requests, known bugs, statement gap audits) is `AGENTS
 ## 1. Layout
 
 - `process_pdf.sh` (repo root): the generic PDF dispatcher run by Hazel. It offers each PDF to every `<section>/pdf_handler.sh`. It must never contain finance- or provider-specific logic.
-- `finance/`: statement and invoice toolkit. Commands: `sync_statements.py`, `pdf_audit.py`, `audit_hazel_logs.py`, `fetch_email_invoices.py`, `pdf_handler.sh`. The library is `finance/statements/` (`config.py`, `money.py`, `pdf.py`, `store.py`, `ingest.py`, `report.py`, `paths.py`) with pluggable providers in `finance/statements/providers/`.
-- `storage/`: read-only drive and photo inventory (`storage_audit.py`, `storage_audit_ui.py`).
+- `pdf_triage.py` (repo root) and `pdfflow/` (`triage.py`, `rules.py`): generic triage for PDFs no handler claimed. They file them into `PDF/<type>/`, `PDF/unknown_type/` or `PDF/needs_review/<reason>/`, never delete or overwrite, and log every move. Commands: `status`, `place` (called by `process_pdf.sh`), `sweep` (dry run unless `--apply`). Default type rules stay generic; personal rules go in config `triage.types`.
+- `finance/`: statement and invoice toolkit. Commands: `sync_statements.py`, `pdf_audit.py`, `audit_hazel_logs.py`, `fetch_email_invoices.py`, `apple_crosscheck.py` (read-only match of foreign-currency invoices to bank transactions), `pii_guard.py` (the pre-commit PII scanner installed by `fix_exec_bits.sh --install-hook`), `pdf_handler.sh`. The library is `finance/statements/` (`config.py`, `money.py`, `fx.py`, `pdf.py`, `store.py`, `ingest.py`, `report.py`, `paths.py`) with pluggable providers in `finance/statements/providers/`. Unit tests are in `finance/tests/`.
+- `storage/`: read-only drive and photo inventory (`storage_audit.py`, `storage_audit_ui.py`), `verify_copy.py` (read-only check that a copy holds everything in its source) and `hw_report.py` (read-only Mac hardware and connection report, identifiers masked). Unit tests are in `storage/tests/` and use temp folders only.
 - Each tool exists once. `finance/statements/providers/agl_parse.py` is shared with the tesla repo through its `scripts_repo` config key, so do not duplicate it there.
 - Section details: `finance/README.md`, `storage/README.md`, `PDF_HANDLING.md`.
 
