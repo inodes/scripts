@@ -20,6 +20,8 @@ Thank you for your interest in contributing! Bug reports, new PDF provider adapt
    python3 finance/tests/test_providers.py
    # or from within the finance/ directory:
    cd finance && python3 -m unittest discover -s tests -v
+   # storage audit (temp folders only, never your drives):
+   cd storage && python3 -m unittest discover -s tests -v
    ```
 
 ---

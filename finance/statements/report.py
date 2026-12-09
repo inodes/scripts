@@ -4074,7 +4074,7 @@ def render_html_report(data: Dict[str, Any]) -> str:
       // Suggest a category rule for an uncategorised transaction. The report is a static file, so it
       // cannot save anything: it builds the exact line to paste into category_rules.json.
       function suggestKeyword(desc) {{
-        const words = String(desc || '').toUpperCase().replace(/[^A-Z&.\- ]+/g, ' ').split(/\s+/)
+        const words = String(desc || '').toUpperCase().replace(/[^A-Z&.\\- ]+/g, ' ').split(/\\s+/)
           .filter(w => w.length > 2 && !['THE', 'PTY', 'LTD', 'VISA', 'PURCHASE', 'CARD', 'AUS', 'AU', 'NSW'].includes(w));
         return words.slice(0, 2).join(' ');
       }}

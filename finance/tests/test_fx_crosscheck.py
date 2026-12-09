@@ -20,6 +20,7 @@ class FxTests(unittest.TestCase):
 
     def test_candidates_window_tolerance_and_description(self):
         db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
         db.row_factory = sqlite3.Row
         db.execute("CREATE TABLE transactions (tx_date TEXT, description TEXT, debit TEXT, amount TEXT, account_name TEXT)")
         db.executemany("INSERT INTO transactions VALUES (?,?,?,?,?)", [
