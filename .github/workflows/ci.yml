@@ -10,7 +10,7 @@ on:
 jobs:
   validate:
     name: Syntax, Permissions & Provider Self-Test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # setup-python has no 3.11.13 (.python-version) build for 26.04
 
     steps:
       - name: Checkout Repository
