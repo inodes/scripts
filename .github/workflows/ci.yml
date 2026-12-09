@@ -16,10 +16,13 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      # .python-version pins an exact patch for the local direnv venv. Runner
+      # images only ship some patches (ubuntu-26.04 has no 3.11.13), so CI
+      # takes the newest 3.11.x available on the image instead.
       - name: Set up Python 3
         uses: actions/setup-python@v5
         with:
-          python-version-file: '.python-version'
+          python-version: '3.11'
 
       - name: Install dependencies
         run: python3 -m pip install -r requirements.txt
